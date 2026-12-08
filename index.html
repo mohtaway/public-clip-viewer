@@ -18,5 +18,6 @@ if (/^[A-Za-z0-9_-]{11}$/.test(id)) {
   if (Number.isInteger(start) && start>0 && start<3600) query.set('start',String(start));
   frame.src = 'https://www.youtube-nocookie.com/embed/'+id+'?'+query;
   document.body.append(frame);
+  if (window.parent !== window) window.parent.postMessage({type:'exercise-viewer-ready',id},'*');
 }
 </script></body></html>
